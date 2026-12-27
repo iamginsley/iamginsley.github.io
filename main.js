@@ -17,7 +17,7 @@ const dog = document.getElementById("dog");
 const woof = document.getElementById("woof");
 let timer;
 document.getElementById("pet").addEventListener("click", () => {
-  woof.textContent = "Wuff!";
+  woof.textContent = "Woof!";
   dog.classList.add("happy");
   clearTimeout(timer);
   timer = setTimeout(() => dog.classList.remove("happy"), 1600);
@@ -27,5 +27,5 @@ const cup = document.getElementById("cup");
 cup.addEventListener("click", () => {
   const awake = cup.getAttribute("aria-pressed") !== "true";
   cup.setAttribute("aria-pressed", awake);
-  document.getElementById("cup-text").textContent = awake ? "Dein Mac bleibt wach." : "Dein Mac darf schlafen.";
+  document.getElementById("cup-text").textContent = awake ? "Your Mac stays awake." : "Your Mac may sleep.";
 });

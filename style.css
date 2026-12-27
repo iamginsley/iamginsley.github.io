@@ -35,6 +35,7 @@ p { margin: 0; text-wrap: pretty; }
 .hello { padding-top: clamp(28px, 5vw, 64px); }
 .hello h1 { font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 800; }
 .hello p { font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.4; max-width: 32em; margin-top: 16px; }
+.hello .note { font-size: 1.0625rem; margin-top: 10px; }
 
 /* The dachshund is the Dock. Front and rear are fixed drawings, the middle stretches. */
 .stage { padding-top: clamp(130px, 13vw, 170px); }
