@@ -78,6 +78,7 @@ p { margin: 0; text-wrap: pretty; }
 .peek { --field: #1c1c20; --on: #f5f5f7; --off: #1c1c20; }
 .woanders { --field: #252830; --on: #f5f5f7; --off: #252830; }
 .notch { --field: #e2cfae; --on: #33240f; }
+.apfel { --field: #dfe6d3; --on: #14241a; --off: #fbfcf7; }
 .wach { --field: #a8521c; --on: #fff; --off: #7a3811; }
 .mac .pic { height: clamp(210px, 25vw, 310px); overflow: clip; }
 .woanders .pic img { position: absolute; left: 9%; top: 0; width: 118%; max-width: none; border-radius: 14px 0 0; }
@@ -107,6 +108,19 @@ p { margin: 0; text-wrap: pretty; }
 .cup[aria-pressed=false] .steam { opacity: 0; }
 .cup:focus-visible { outline-offset: -6px; }
 
+/* Apfelkiste: the fifth Mac app takes a whole row, with its crate */
+.wide { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+.mac .apfel .pic { height: auto; margin: 0; padding: clamp(24px, 3.4vw, 44px); }
+.apfel .pic svg { width: 100%; }
+.apfel .in { fill: #21352a; }
+.apfel .side { fill: #b87c42; }
+.apfel .board { fill: #d79c5f; }
+.apfel .stem { fill: none; stroke: #b87c42; stroke-width: 5.5; stroke-linecap: round; }
+.apfel .leaf { fill: #2f6b34; }
+.apfel .g { fill: #6fa92c; }
+.apfel .y { fill: #f2b51d; }
+.apfel .b { fill: #7c6250; }
+
 /* Profiles */
 .follow { padding-block: clamp(56px, 8vw, 112px); }
 .follow ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -131,9 +145,11 @@ footer a { color: inherit; display: inline-flex; align-items: center; min-height
 @media (max-width: 720px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
   .stage { padding-top: 168px; }
-  .dock { display: grid; grid-template-columns: repeat(3, 58px); left: calc(var(--h) * .86); right: calc(var(--h) * .3); }
+  .dock { display: grid; grid-template-columns: repeat(4, minmax(0, 54px)); left: calc(var(--h) * .86); right: calc(var(--h) * .3); }
   .phones { height: 330px; }
   .mac .pic { height: 230px; }
+  .wide { grid-template-columns: minmax(0, 1fr); }
+  .mac .apfel .pic { padding-top: 0; }
 }
 @media (max-width: 460px) {
   .follow li a { grid-template-columns: 32px minmax(0, 1fr); }
