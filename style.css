@@ -35,7 +35,18 @@ p { margin: 0; text-wrap: pretty; }
 .hello { padding-top: clamp(28px, 5vw, 64px); }
 .hello h1 { font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 800; }
 .hello p { font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.4; max-width: 32em; margin-top: 16px; }
-.hello .note { font-size: 1.0625rem; margin-top: 10px; }
+
+/* App requests, sent from the visitor's own mail app */
+.wish { margin-top: 32px; max-width: 560px; }
+.wish label { display: block; font: 700 1.125rem var(--round); margin-bottom: 10px; }
+.wish div { display: flex; gap: 6px; padding: 6px; border-radius: 99px; background: #fff; }
+.wish input { flex: 1; min-width: 0; min-height: 44px; border: 0; padding: 0 16px; border-radius: 99px; background: none; color: #1d1d1f; font: 1.0625rem system-ui, sans-serif; }
+.wish input::placeholder { color: #5f6068; opacity: 1; }
+.wish input:focus { outline: none; }
+.wish div:has(input:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
+.wish button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: #1d1d1f; color: #fff; font: 600 1.0625rem system-ui, sans-serif; cursor: pointer; }
+.wish button:hover { background: #000; }
+.hello .wish p { font-size: .9375rem; margin: 10px 0 0; }
 
 /* The dachshund is the Dock. Front and rear are fixed drawings, the middle stretches. */
 .stage { padding-top: clamp(130px, 13vw, 170px); }
@@ -68,7 +79,7 @@ p { margin: 0; text-wrap: pretty; }
 .name img { width: 44px; }
 .app h3 { font-size: clamp(1.625rem, 3vw, 2.25rem); font-weight: 800; margin: 18px 0 10px; }
 .go { margin-top: 20px; min-height: 44px; display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 99px; background: var(--on, #1d1d1f); color: var(--off, #fff); font-weight: 600; text-decoration: none; }
-.soon { margin-top: 20px; min-height: 44px; display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 99px; border: 2px solid currentColor; font-weight: 600; }
+.soon { order: -1; margin-bottom: 18px; padding: 4px 14px; border-radius: 99px; border: 2px solid currentColor; font-size: .9375rem; font-weight: 600; }
 .go:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pic { margin-top: auto; position: relative; }
 .phones { display: flex; justify-content: center; gap: 5%; height: clamp(300px, 34vw, 430px); padding-inline: 7%; overflow: clip; }
@@ -83,7 +94,7 @@ p { margin: 0; text-wrap: pretty; }
 .wide .phones img:nth-child(3) { margin-top: 124px; }
 .home { --field: light-dark(#d5e5ff, #14284a); --on: light-dark(#0a2550, #eaf2ff); --off: light-dark(#fff, #0a2550); }
 .happen { --field: light-dark(#ffd9c7, #4a1c0b); --on: light-dark(#4a1908, #ffeee6); --off: light-dark(#fff, #4a1908); }
-.barte { --field: #4338c0; --on: #fff; }
+.barte { --field: #4338c0; --on: #fff; --off: #4338c0; }
 .peek { --field: #1c1c20; --on: #f5f5f7; --off: #1c1c20; }
 .woanders { --field: #252830; --on: #f5f5f7; --off: #252830; }
 .notch { --field: #e2cfae; --on: #33240f; }
