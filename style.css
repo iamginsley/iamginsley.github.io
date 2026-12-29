@@ -79,9 +79,10 @@ p { margin: 0; text-wrap: pretty; }
 .woanders { --field: #252830; --on: #f5f5f7; --off: #252830; }
 .notch { --field: #e2cfae; --on: #33240f; }
 .apfel { --field: #dfe6d3; --on: #14241a; --off: #fbfcf7; }
+.cockpit { --field: #7d2352; --on: #fff; --off: #7d2352; }
 .wach { --field: #a8521c; --on: #fff; --off: #7a3811; }
 .mac .pic { height: clamp(210px, 25vw, 310px); overflow: clip; }
-.woanders .pic img { position: absolute; left: 9%; top: 0; width: 118%; max-width: none; border-radius: 14px 0 0; }
+.woanders .pic img, .cockpit .pic img { position: absolute; left: 9%; top: 0; width: 118%; max-width: none; border-radius: 14px 0 0; }
 
 /* Smoll Notch hangs from the top edge, like on a MacBook */
 .mac .notch .pic { order: -1; margin: 0; height: auto; }
@@ -108,9 +109,8 @@ p { margin: 0; text-wrap: pretty; }
 .cup[aria-pressed=false] .steam { opacity: 0; }
 .cup:focus-visible { outline-offset: -6px; }
 
-/* Apfelkiste: the fifth Mac app takes a whole row, with its crate */
-.wide { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
-.mac .apfel .pic { height: auto; margin: 0; padding: clamp(24px, 3.4vw, 44px); }
+/* Apfelkiste: a crate full of apples */
+.mac .apfel .pic { height: auto; margin: 0; padding: 0 clamp(24px, 3.4vw, 44px) clamp(24px, 3.4vw, 44px); }
 .apfel .pic svg { width: 100%; }
 .apfel .in { fill: #21352a; }
 .apfel .side { fill: #b87c42; }
@@ -120,6 +120,9 @@ p { margin: 0; text-wrap: pretty; }
 .apfel .g { fill: #6fa92c; }
 .apfel .y { fill: #f2b51d; }
 .apfel .b { fill: #7c6250; }
+
+/* Remote Cockpit sits next to the tall crate, so its picture fills the rest of the card */
+.mac .cockpit .pic { flex: 1 0 auto; margin-top: 0; }
 
 /* Profiles */
 .follow { padding-block: clamp(56px, 8vw, 112px); }
@@ -148,8 +151,6 @@ footer a { color: inherit; display: inline-flex; align-items: center; min-height
   .dock { display: grid; grid-template-columns: repeat(4, minmax(0, 54px)); left: calc(var(--h) * .86); right: calc(var(--h) * .3); }
   .phones { height: 330px; }
   .mac .pic { height: 230px; }
-  .wide { grid-template-columns: minmax(0, 1fr); }
-  .mac .apfel .pic { padding-top: 0; }
 }
 @media (max-width: 460px) {
   .follow li a { grid-template-columns: 32px minmax(0, 1fr); }
