@@ -68,13 +68,22 @@ p { margin: 0; text-wrap: pretty; }
 .name img { width: 44px; }
 .app h3 { font-size: clamp(1.625rem, 3vw, 2.25rem); font-weight: 800; margin: 18px 0 10px; }
 .go { margin-top: 20px; min-height: 44px; display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 99px; background: var(--on, #1d1d1f); color: var(--off, #fff); font-weight: 600; text-decoration: none; }
+.soon { margin-top: 20px; min-height: 44px; display: inline-flex; align-items: center; padding: 8px 20px; border-radius: 99px; border: 2px solid currentColor; font-weight: 600; }
 .go:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pic { margin-top: auto; position: relative; }
 .phones { display: flex; justify-content: center; gap: 5%; height: clamp(300px, 34vw, 430px); padding-inline: 7%; overflow: clip; }
 .phones img { width: 46%; max-width: 236px; height: auto; align-self: flex-start; border-radius: 30px; border: 6px solid #1d1d1f; }
 .phones img + img { margin-top: 44px; }
+/* A third iPhone app takes the whole row, text beside the phones */
+.wide { grid-column: 1 / -1; flex-direction: row; }
+.wide .text { flex: 0 0 40%; justify-content: center; }
+.wide .phones { flex: 1; min-width: 0; gap: 4%; padding-inline: 0 5%; }
+.wide .phones img { width: 31%; margin-top: 44px; }
+.wide .phones img:nth-child(2) { margin-top: 84px; }
+.wide .phones img:nth-child(3) { margin-top: 124px; }
 .home { --field: light-dark(#d5e5ff, #14284a); --on: light-dark(#0a2550, #eaf2ff); --off: light-dark(#fff, #0a2550); }
 .happen { --field: light-dark(#ffd9c7, #4a1c0b); --on: light-dark(#4a1908, #ffeee6); --off: light-dark(#fff, #4a1908); }
+.barte { --field: #4338c0; --on: #fff; }
 .peek { --field: #1c1c20; --on: #f5f5f7; --off: #1c1c20; }
 .woanders { --field: #252830; --on: #f5f5f7; --off: #252830; }
 .notch { --field: #e2cfae; --on: #33240f; }
@@ -148,8 +157,13 @@ footer a { color: inherit; display: inline-flex; align-items: center; min-height
 @media (max-width: 720px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
   .stage { padding-top: 168px; }
-  .dock { display: grid; grid-template-columns: repeat(4, minmax(0, 54px)); left: calc(var(--h) * .86); right: calc(var(--h) * .3); }
+  .dock { display: grid; grid-template-columns: repeat(5, minmax(0, 54px)); left: calc(var(--h) * .86); right: calc(var(--h) * .3); }
   .phones { height: 330px; }
+  .wide { flex-direction: column; }
+  .wide .phones { flex: none; gap: 5%; padding-inline: 7%; }
+  .wide .phones img { width: 46%; margin-top: 0; }
+  .wide .phones img:nth-child(2) { margin-top: 44px; }
+  .wide .phones img:nth-child(3) { display: none; }
   .mac .pic { height: 230px; }
 }
 @media (max-width: 460px) {
