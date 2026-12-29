@@ -71,7 +71,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* Apps */
 .apps { padding-top: clamp(40px, 6vw, 80px); }
-.apps h2, .follow h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 800; margin-bottom: clamp(20px, 3vw, 36px); }
+.apps h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 800; margin-bottom: clamp(20px, 3vw, 36px); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .app { border-radius: 32px; overflow: clip; display: flex; flex-direction: column; background: var(--field); color: var(--on, #1d1d1f); }
 .text { padding: clamp(24px, 3.4vw, 44px); display: flex; flex-direction: column; align-items: flex-start; }
@@ -144,15 +144,7 @@ p { margin: 0; text-wrap: pretty; }
 /* Remote Cockpit sits next to the tall crate, so its picture fills the rest of the card */
 .mac .cockpit .pic { flex: 1 0 auto; margin-top: 0; }
 
-/* Profiles */
-.follow { padding-block: clamp(56px, 8vw, 112px); }
-.follow ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.follow li a { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 18px; min-height: 76px; padding-block: 12px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-.follow svg { width: 28px; height: 28px; fill: currentColor; }
-.follow b { font: 700 clamp(1.25rem, 2.4vw, 1.625rem) var(--round); }
-.follow span { color: var(--ink-2); overflow-wrap: anywhere; text-align: right; }
-.follow li a:hover, .follow li a:hover span { color: var(--link); }
-
+/* Footer */
 footer { border-top: 1px solid var(--line); font-size: .9375rem; color: var(--ink-2); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-block: 16px; }
 footer nav { display: flex; gap: 24px; }
@@ -176,9 +168,5 @@ footer a { color: inherit; display: inline-flex; align-items: center; min-height
   .wide .phones img:nth-child(2) { margin-top: 44px; }
   .wide .phones img:nth-child(3) { display: none; }
   .mac .pic { height: 230px; }
-}
-@media (max-width: 460px) {
-  .follow li a { grid-template-columns: 32px minmax(0, 1fr); }
-  .follow span { grid-column: 2; text-align: left; margin-top: -16px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
