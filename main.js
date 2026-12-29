@@ -16,11 +16,22 @@ dock.addEventListener("pointerleave", () => icons.forEach((icon) => icon.style.r
 const dog = document.getElementById("dog");
 const woof = document.getElementById("woof");
 let timer;
-document.getElementById("pet").addEventListener("click", () => {
-  woof.textContent = "Woof!";
+function bark(text) {
+  woof.textContent = text;
   dog.classList.add("happy");
   clearTimeout(timer);
   timer = setTimeout(() => dog.classList.remove("happy"), 1600);
+}
+document.getElementById("pet").addEventListener("click", () => bark("Woof!"));
+
+// App requests: the visitor's own mail app sends them, nothing goes to a server.
+document.getElementById("wish").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const idea = document.getElementById("idea").value.trim();
+  if (!idea) return;
+  bark("Woof! On it!");
+  const body = `Hi Dominik,\r\n\r\nmy app idea:\r\n${idea}\r\n`;
+  location.href = `${event.target.action}?subject=${encodeURIComponent("App request")}&body=${encodeURIComponent(body)}`;
 });
 
 const cup = document.getElementById("cup");

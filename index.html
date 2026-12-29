@@ -26,7 +26,11 @@
       <div class="hello">
         <h1>Hi, I’m Dominik.</h1>
         <p>The dachshund is building all the software you used to pay for.</p>
-        <p class="note">All apps are free and currently in German.</p>
+        <form class="wish" id="wish" action="mailto:dominik.gintsberger@outlook.de" method="get">
+          <label for="idea">Request your idea here</label>
+          <div><input id="idea" name="body" type="text" maxlength="500" required autocomplete="off" placeholder="An app that …"><button type="submit">Request app</button></div>
+          <p>Opens your mail app with the message ready to send.</p>
+        </form>
       </div>
       <div class="stage">
         <div class="dog" id="dog">
@@ -65,9 +69,10 @@
         <article class="app wide barte" id="barte">
           <div class="text">
             <p class="name"><img src="assets/icon-barte.webp" width="44" height="44" alt=""> Barte</p>
-            <h3>Cash or card?<br>Split it easily.</h3>
+            <h3><span lang="de">Bar oder Karte?</span><br>Split it easily.</h3>
             <p>Trips, flat shares or pizza nights: add who paid for what. Barte works out the fewest transfers to get everyone square.</p>
             <p class="soon">Coming soon</p>
+            <a class="go" href="https://iamginsley.github.io/barte/" aria-label="Barte: Take a first look">Take a first look</a>
           </div>
           <div class="pic phones"><img src="assets/barte-1.webp" width="640" height="1392" loading="lazy" alt="Barte: groups as colorful cards with balances"><img src="assets/barte-2.webp" width="640" height="1392" loading="lazy" alt="Barte: ski trip with total and expenses"><img src="assets/barte-3.webp" width="640" height="1392" loading="lazy" alt="Barte: four transfers settle the whole group"></div>
         </article>
